@@ -1,5 +1,6 @@
 from colorama import Fore
 from pathlib import Path
+import sys
 
 
 def print_directory(path, space = ""):
@@ -11,6 +12,7 @@ def print_directory(path, space = ""):
             print_directory(item, space)
         else:
             print(f"{space}{Fore.GREEN}{item.name}")
+    Fore.RESET
 
 
 def check_directory(directory_path):
@@ -24,7 +26,8 @@ def check_directory(directory_path):
     return print_directory(path)
 
 
-path = input("Введіть шлях до директорії: ").strip()
+path = sys.argv[1]
+# path = input("Введіть шлях до директорії: ").strip()
 result = check_directory(path)
 if result is not None:
     print(result)
